@@ -38,6 +38,23 @@ Turn SweetDawn into a persistent background service that centralizes Bluetooth c
 - **Script files (`.sd`):** run a sequence of commands from a file, one command per line, with `sleep` between steps (e.g. `sync time`, `sleep 0.2`, `light query`). The archived Python prototype [PSweetDawn](https://github.com/PicselVaot/PSweetDawn) had a first version (interpreter, REPL, error reporting).
 - **Internals guide (`docs/ARCHITECTURE.md`):** the code base (~10k lines of C in `src/aml`, `app`, `command`, `core`, `ipc`, `web`) has no map. Explain each module's role, how a request travels from a client (CLI, MQTT, web) through IPC to the AML005 and back, how unsolicited frames become events, and where to add a new command.
 
+## Open Source Practices
+
+The project follows the recommendations of the [Open Source Guides](https://opensource.guide/) ([starting a project](https://opensource.guide/starting-a-project/), [best practices](https://opensource.guide/best-practices/), [building community](https://opensource.guide/building-community/)).
+
+| Status | Item | What the guide asks |
+|---|---|---|
+| [x] | `LICENSE` | An open source license from day one (GPLv3) |
+| [ ] | `README.md` | Already says what the project does and how to start; add where to get help, how to contribute (link to `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`) and the project status |
+| [ ] | `CONTRIBUTING.md` | How to report a bug, suggest a feature, set up the environment, run the tests (`test/`, simulated AML005), which contributions are welcome, a section for newcomers |
+| [ ] | `CODE_OF_CONDUCT.md` | Contributor Covenant, linked from the README |
+| [ ] | Issue and PR templates | `.github/ISSUE_TEMPLATE/` (bug report, feature request) and `.github/pull_request_template.md` |
+| [ ] | Private security reporting | A private channel for vulnerabilities: enable GitHub private vulnerability reporting and add `SECURITY.md` |
+| [ ] | Continuous integration | GitHub Actions running the test suite on every push and PR; tests must pass before merge |
+| [x] | Public roadmap | This file |
+| [x] | Labels | Default labels, including `good first issue` and `documentation`; use them on open issues |
+| [ ] | Clean metadata | Repository topics match the code (remove `python` now that the project is C only) |
+
 ## Technical Requirements
 
 - **Single connection:** no client communicates directly with the AML005.
