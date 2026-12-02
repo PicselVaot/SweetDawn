@@ -35,6 +35,8 @@ Turn SweetDawn into a persistent background service that centralizes Bluetooth c
 - **Unknown codes:** `05`, `06` and `11` answer with one byte of unknown meaning (docs/PROTOCOL.md).
 - **AML clock after a service restart:** an offset chosen with `Settings/Set time` is not saved; after a restart the service sets the AML005 back to the Raspberry Pi time.
 - **Graphical client:** possibly unnecessary now that Home Assistant covers it.
+- **Script files (`.sd`):** run a sequence of commands from a file, one command per line, with `sleep` between steps (e.g. `sync time`, `sleep 0.2`, `light query`). The archived Python prototype [PSweetDawn](https://github.com/PicselVaot/PSweetDawn) had a first version (interpreter, REPL, error reporting).
+- **Internals guide (`docs/ARCHITECTURE.md`):** the code base (~10k lines of C in `src/aml`, `app`, `command`, `core`, `ipc`, `web`) has no map. Explain each module's role, how a request travels from a client (CLI, MQTT, web) through IPC to the AML005 and back, how unsolicited frames become events, and where to add a new command.
 
 ## Technical Requirements
 
